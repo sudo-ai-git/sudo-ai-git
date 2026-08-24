@@ -1,41 +1,29 @@
-# 👋 Hi, I build verifiable AI.
+**I build verifiable AI.**
 
-**Truth is a consensus, not one model's assertion.**
+Truth is a consensus — not one model's assertion. `hybrid-agi-vre` is a
+reasoning engine that wraps language models so every inference step is
+*checked* before it's committed:
 
-I'm the creator of **hybrid-agi-vre** — a reasoning engine that wraps language
-models so every inference step is *checked* before it's committed:
-
-- **Deterministic verification** — the same input produces the same signature,
-  every time. No "trust me bro."
-- **Gated self-improvement** — the system can patch its own code, but only
-  behind a gate: learn → apply → read-back verify → circuit breaker → rollback.
-- **Distributed consensus** — contested claims are decided by a weighted vote
-  of independent nodes, not a single confident answer.
-
-Built on a formal computational primitive grounded in 3,000-year-old text —
-used as *math*, not mysticism. No learned weights on the verification path;
-reproducible forever.
+- **deterministic verification** — same input, same signature, every time;
+- **gated self-improvement** — patches its own code behind a tested circuit
+  breaker and rollback;
+- **distributed consensus** — contested claims are settled by a weighted vote
+  of independent nodes, not one confident answer.
 
 ```
 verify → remember → recompile → consensus
 ```
 
+The tokenizer is a formal computational primitive grounded in 3,000-year-old
+text — used as *math*, not mysticism. No learned weights on the verification
+path. Reproducible forever.
+
 ---
 
-### 🔭 What I'm working on
+**[hybrid-agi-vre](https://github.com/sudo-ai-git/hybrid-agi-vre)** — AGPL-3.0.
+Runnable package, installable Hermes plugin (12 tools + `/pillars-audit`),
+174 tests green.
 
-| Project | What it is |
-|---------|-----------|
-| [`hybrid-agi-vre`](https://github.com/sudo-ai-git/hybrid-agi-vre) | Verifiable Reasoning Engine — AGPL-3.0, runnable package + Hermes plugin |
-
-### 📦 Stack
-
-`Python` · `NumPy` · `Hermes Agent` · deterministic gematria tokenization ·
-gated self-recompilation · distributed epistemic swarm consensus
-
-### 🧭 The point
-
-Most AI systems emit text and you take it on faith. This one refuses that.
-When a claim matters, it should be *auditable* — not plausible.
+`Python · NumPy · Hermes Agent · deterministic gematria · gated recompilation · swarm consensus`
 
 The method is AGPL-3.0. **Knowledge should be free.**

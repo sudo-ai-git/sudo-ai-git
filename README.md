@@ -57,3 +57,5 @@ never export its own test hygiene as a scoring criterion.
 
 Everything here is built and verified the same way — **what you see is what
 ran.** I don't publish a number I haven't re-run.
+
+Want a custom integration built? See **[agensi-builds](https://github.com/sudo-ai-git/agensi-builds)** for fixed-price custom MCP connectors + agent verification layers.

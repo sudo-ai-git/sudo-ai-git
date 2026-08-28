@@ -2,7 +2,9 @@
 
 **I build verifiable AI — engines, tools, and products where every claim is checked before it ships.**
 
-Truth is a consensus — not one model's assertion. Everything here follows the same contract: **deterministic where possible, auditable always, no fabricated results.** If I say it ran, it ran; if I say tests pass, I have the green.
+I don't guess. I don't bluff. Everything ships through the same gate: **deterministic where I can make it, audited everywhere I can't, and never fabricated.** Tests green or it's not done.
+
+Truth is a consensus — not one model's assertion.
 
 ```
 verify → remember → recompile → consensus

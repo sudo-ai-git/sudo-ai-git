@@ -128,6 +128,153 @@ Multiple are published on the **Official MCP Registry** and PyPI. Licenses vary 
 
 **Applied / systems:**
 `hybrid-agi-vre` (AGPL core: gated self-recompilation + swarm consensus) · `deeperthawt` (AGPL+commercial verifiable reasoning API) · `ple-submission` (model-free delivery gate) · `photonic-compute` (photonic primitives + triage engine) · `mimir` (quantum error-mitigation meta-verifier) · `jobflow-tracker` (freelance ledger + MCP) · `agensi-cli-demo` (tamper-evident skill installer) · `agent-skills` (security-clean SKILL.md set) · `gr-Ai-` (specs site) · `crypto-strategy` / `ultimate-crypto-strategy` (VoltVolt, honest disclosure) · `kalshi-backtest` / `kalshi-trading-bot-cli` (prediction markets) · `vulcanbench-results` / `vulcanbench-findings` / `fast-agent-bench-results` (benchmark forensics) · `steel-browser-helper` · `math-coded` (placeholder) · `sudo-ai-git` (this profile)
+---
+
+## 🔬 Deep cuts — repos worth a closer look
+
+The most interesting work isn't the biggest; it's the stuff with a real mechanism inside.
+These are repos where I went past the README and checked what actually happens — including
+a few where I re-derived the claims independently. Numbers marked *(re-derived)* were
+recomputed by me, not just copied.
+
+### gate231 — a checksum that is also a decryption key
+
+`231-gate three-channel Hebrew checksum toolkit` (pure stdlib). It encodes text into three
+parallel checksum channels over adjacent letter pairs — **SUM** `(a+b) mod 231` (150 reachable
+residues), **LINEAR** `(22a+b) mod 231` (197), **PRODUCT** `(ab) mod 231` (99) — and the
+claim is that only the correct first letter lets a path close through all three channels at
+once. So the channel triple is simultaneously a **recovery key** and a **tamper detector**.
+
+- *What I checked:* I recomputed the reachable-residue counts over the full 22-value gematria
+  set (1–10, 20–100, 200–400) and got **150 / 197 / 99 exactly** — the README table is right.
+- *The honest limit, stated in the repo itself:* it's lossless **modulo the five sofit/regular
+  pairs** (ךכ, םמ, ןנ, ףפ, ץצ), which share a gematria value and are indistinguishable at the
+  checksum level. Fragment recovery had 0 checksum errors; every difference from source was a
+  sofit/regular substitution. That's a property of the representation, not a bug — but it means
+  "recover the text" really means "recover the values."
+- Why it's intriguing: a 231-modulus checksum that you can *invert by constraint propagation*
+  is a genuinely unusual piece of design — integrity and reconstruction in one object.
+
+### redsigma — a smart-contract language where every function carries a proof
+
+`REDΣSIGMA` (Rust). You write `@verified(pre:, post:, invariant:)` on functions; the clauses
+go to a **tri-state z3 verifier** that symbolically executes the body:
+
+| verdict | meaning |
+|---|---|
+| **Proven** | `pre ∧ ¬goal` is unsatisfiable — the clause follows for every input meeting the pre |
+| **Counterexample** | z3 produced a concrete model — refuted, and the model is printed |
+| **Unverified** | the verifier *declined* (division, calls, loops) — proved nothing, never reported as `True` |
+
+Exit code `0` only when **every** function is `@verified` and **every** obligation is `Proven`.
+The tri-state design is the point: a prover that says "I couldn't decide" is honest, and the
+exit code refuses to let "unknown" masquerade as success. *(e2e report: 22/22 tests passing.)*
+
+### sic-xe-assembler → SVL to retro hardware
+
+A compiler pipeline: **SVL source → lex/parse → SIC/XE assembly → 231-gate-stamped H/T/E
+object code → relocating multi-file link → verified simulator.** It vendors a front end so it's
+self-contained, adds a **QEC-protected byte memory** (a `[[5475,1,19]]` annulus code) with an
+error-correction demo, and emits tamper-evident object files. The interesting bit is the
+chain: a modern verification language compiled down to 1970s-style object code, checksummed,
+linked, and run in a simulator — verification and retro-computing in one pipe.
+
+### kyber-keygen-demo — ML-KEM from scratch, with scope honesty
+
+A from-scratch **CRYSTALS-Kyber / FIPS 203** Module-LWE key generator in stdlib `hashlib`
+only: centered-binomial noise (the non-uniform `{-η,…,η}` detail most implementations get
+wrong), the `t = A·s + e` relation, XOF-derived matrix `A`, and deterministic seeds for
+KAT-friendliness — across Kyber512/768/1024.
+
+- *The scope honesty is the feature:* it explicitly **does not implement the NTT** (an
+  acceleration for format, not part of the LWE problem) and uses naive `O(n²)` ring
+  multiplication, "correct by construction." It validates the *mathematics*, not the
+  production speed. That distinction is usually glossed over; here it's written down.
+
+### 3d-cavity-solver — real physics, with the numerology kept at arm's length
+
+A validated EM pipeline: **3D cavity eigenmode (Nedelec/H(curl) edge elements) → axisymmetric
+TM₀₁₀ → validated E/B fields → relativistic beam tracker → auto-phased energy gain**, applied
+to a nose-cone accelerating cell and a multi-cell π-mode linac.
+
+- *Validated:* eigen-solver **<0.5%** vs analytic box; TM₀₁₀ `f₀ = 2.5498 GHz` to 3 s.f.
+  (analytic 2.5498) with `B/(E/c) = 0.5818` vs analytic `0.5819`; beam tracker **0.4%** vs
+  analytic TM₀₁₀ `V_acc`.
+- *The clever framing:* it's the "honest engineering companion" to a 37×73 sacred-geometry
+  hypothesis — it computes the real physics and explicitly separates the checkable number
+  (37×73) from the numerology (no physics links 37/73 to α, c, or ZPE). Separating "is this
+  number checkable" from "does physics support the story" is rarer than it should be.
+
+### hybrid-quantum-ecdsa — provenance bound to quantum-circuit entropy
+
+Phase 1 of a hybrid system: derive ECDSA keypairs from **quantum-circuit entropy** with no
+external secrets, via PBKDF2-SHA256 (NIST SP 800-132), with FIPS 186-4 sign/verify and
+tamper-detection tests. The architecture doc lays out the threat model and scope boundaries.
+It's explicitly *Phase 1* — foundation components, not a claimed production scheme — which is
+the right level of ambition for a first cut.
+
+### jobflow-tracker — boring, deterministic, and therefore trustworthy
+
+A freelance job-flow tracker + invoice ledger: incoming → accepted → in_progress → done →
+delivered → invoiced → paid, with a per-client ledger and numbered CSV invoices. **No-LLM,
+deterministic** (same input → identical output), with a 9-check selftest, and it doubles as a
+native Hermes MCP tool (6 tools on localhost:8030). The unglamorous usefulness: an auditable
+money trail with zero model in the loop, so "what did I invoice and when" is reproducible.
+
+### mcp-security-suite — unification, honestly scoped
+
+Fuses four prior MCP security servers into one brand with **12 tools across 4 domains**
+(`vc_` verify-claim, `sec_` skill-sec, `tok_` token-saver, `auth_` auth-audit), plus
+`mcp-schema-lint` as a companion CLI. A `validate_suite.py` gate asserts the consolidated
+`server.json` lists exactly the real, loadable 12 tools — no missing, no phantoms — and
+end-to-end execution is proven (e.g. `sec_audit_text` returns `FLAG` on a curl-pipe-sh payload).
+
+- *The scope caveat is stated plainly:* this is a **brand/registry unification**, not a fork.
+  Implementations live in the component repos; this package re-exports them. All backends are
+  deterministic, no-LLM, no-network. That's a smaller claim than "one big security suite," and
+  it's the claim that holds.
+
+### deeperthawt — zero-hallucination reasoning, with a deliberate trust boundary
+
+A deterministic verifiable reasoning engine: symbolic math oracle (SymPy — verifies/refutes
+with witnesses, abstains honestly), a logic engine (verified/invalid/insufficient, never
+guesses), and **cited knowledge retrieval** (not generation). The interesting design is the
+**trust boundary**: the deterministic solvers ship locally, but the "semantic token intelligence"
+— gematria projection + fixed-parameter attention + a trained latent adapter — runs **only on
+a remote server** and returns numbers only. The secret weights never ship locally. As of
+v2.0.0 it also ships a no-LLM HTTP service (`python -m deeperthawt.service`, :8105), and it's
+dual-licensed (AGPL open core + commercial for closed-source embedding).
+
+- Why it's intriguing: "zero hallucination because the answers are computed, not guessed" is
+  only credible if the *architecture* enforces it — and here the local/remote split is exactly
+  the mechanism. The honest caveat is that the part making it distinctive is the part you
+  don't get locally.
+
+### subdomain-pattern-analyzer — outlier detection over attack surface
+
+Discover subdomains (subfinder + crt.sh CT logs + optional wordlist), probe live hosts
+(status/title/redirect), screenshot them post-JS-render with headless Chromium, then score
+**outliers** vs a peer group: naming-token entropy, visual **dHash** clustering, and liveness
+— combined as `0.45·name + 0.35·visual + 0.20·liveness`. The report ranks anomalies with
+thumbnails and JSON.
+
+- *The useful idea:* it doesn't just enumerate — it asks "which of these deviates from its
+  peers?" A subdomain that looks like every other one is boring; one with a weird name or a
+  visually distinct page is where a human should look. Built for authorized recon only, and it
+  says so.
+
+### hybrid-agi-vre — three pillars, real code, real test count
+
+The AGPL core of the portfolio: a **Verifiable Reasoning Engine** whose primitive is bijective,
+deterministic verification, wrapped in three pillars — (P1) a feedback loop with causal-memory
+replay, (P2) **gated self-recompilation** behind a circuit breaker with automatic rollback, and
+(P3) a **distributed epistemic swarm** weighting `0.6·verification + 0.3·corroboration +
+0.1·reliability` at a 0.67 quorum. *(README badge: 258 passing tests + 119 subtests.)*
+
+- *What makes it more than a demo:* the self-recompilation has a safety state machine
+  (CLOSED/OPEN/HALF_OPEN) and rolls back on regression — the system can change itself only
+  behind a verified gate. That's the concrete shape of "agentic but not reckless."
+
 
 ---
 

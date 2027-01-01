@@ -1,5 +1,8 @@
 # sudo-ai-git
 
+![sudo-ai-git — verified, proven, recompiled](README-banner.png)
+
+
 **I build AI that has to prove itself — formal proofs, verified pipelines, and tooling that refuses to ship a claim it can't back.**
 
 `verify → remember → recompile → consensus` · deterministic where I can, audited everywhere I can't, never fabricated.

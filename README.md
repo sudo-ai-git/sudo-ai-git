@@ -111,15 +111,29 @@ A family of deterministic, no-LLM-in-the-critical-path tools, all E2E-tested and
 | **CLI** | [`mcp-schema-lint`](https://github.com/sudo-ai-git/mcp-schema-lint) | validate MCP `server.json` + tool surface against the Official Registry schema |
 | **data** | [`token-analytics`](https://github.com/sudo-ai-git/token-analytics) | deterministic agent-token-cost intelligence from real usage data |
 
-Multiple are published on the **Official MCP Registry** and PyPI. All **MIT** (except the AGPL core).
+Multiple are published on the **Official MCP Registry** and PyPI. Licenses vary by repo — MIT/Apache-2.0 for most tools, AGPL-3.0 for the open core (`thawt-api`, `sic-xe-assembler`, `hybrid-agi-vre`), and custom licenses (e.g. Koppa's defensive/non-appropriation terms) for the research frameworks.
 
 **Fresh data product:** [`token-analytics`](https://github.com/sudo-ai-git/token-analytics) — reproducible JSON reports on real agent token cost (our own stack: 962 req/day, 289K tok/req, 99.22% cache-hit, $29/mo reclaimable cache-miss tail).
+
+
+---
+
+## 🗂️ Full catalog (50 repos)
+
+**Formal / verified research (Lean 4 + exact math):**
+`koppa-pkg` (Lean4 formal framework, 5/5 panel proofs) · `hecke-kl` (exact Coxeter/Hecke/KL, 50,656 pairs, 0 mismatches) · `svl` (self-verifying language, WASM + Z3) · `redsigma` (smart-contract language with z3 proofs) · `hebrew-231-gate-phi-spiral-analysis` (Tanakh 231-gate study, 22,675 verses) · `gate231` (231-gate toolkit) · `tanakh-vre-guard` (cross-language TS/Py/Rs 231-gate/VRE) · `proof-of-delivery` (on-chain escrow, delivery-verified) · `sic-xe-assembler` (SIC/XE assembler/simulator) · `3d-cavity-solver` (validated 3D Maxwell cavity solver) · `kyber-keygen-demo` (from-scratch ML-KEM) · `hybrid-quantum-ecdsa` (quantum-syndrome + ECDSA provenance) · `threat-pattern-registry` (canonical threat-pattern taxonomy)
+
+**Dev-trust / MCP tooling (deterministic, no-LLM):**
+`mcp-token-saver` · `mcp-verify-claim` · `mcp-skill-sec` · `mcp-benchmark-hygiene` · `mcp-secret-scrub` · `mcp-auth-audit` · `mcp-schema-lint` · `mcp-security-suite` · `agent-sec-mcp` · `harness-audit` · `cov-shield` · `env-precedence-check` · `ci-diff-audit` · `mcp-redis` (upstream fork) · plus `token-analytics`, `hol-guard-aws-preflight`, `agent-infra-builds`, `marketplace`
+
+**Applied / systems:**
+`hybrid-agi-vre` (AGPL core: gated self-recompilation + swarm consensus) · `deeperthawt` (AGPL+commercial verifiable reasoning API) · `ple-submission` (model-free delivery gate) · `photonic-compute` (photonic primitives + triage engine) · `mimir` (quantum error-mitigation meta-verifier) · `jobflow-tracker` (freelance ledger + MCP) · `agensi-cli-demo` (tamper-evident skill installer) · `agent-skills` (security-clean SKILL.md set) · `gr-Ai-` (specs site) · `crypto-strategy` / `ultimate-crypto-strategy` (VoltVolt, honest disclosure) · `kalshi-backtest` / `kalshi-trading-bot-cli` (prediction markets) · `vulcanbench-results` / `vulcanbench-findings` / `fast-agent-bench-results` (benchmark forensics) · `steel-browser-helper` · `math-coded` (placeholder) · `sudo-ai-git` (this profile)
 
 ---
 
 ### 🧰 Stack
 
-`Python` · `Lean 4` · `NumPy` · `Hermes Agent` · `MCP` · `WASM` · `deterministic audit` · `formal verification` · `gematria` · `gated recompilation` · `swarm consensus`
+`Python` · `Lean 4` · `Rust` · `NumPy` · `Hermes Agent` · `MCP` · `WASM` · `deterministic audit` · `formal verification` · `gematria` · `gated recompilation` · `swarm consensus`
 
 ---
 

@@ -7,12 +7,15 @@
 
 `verify → remember → recompile → consensus` · deterministic where I can, audited everywhere I can't, never fabricated.
 
+🌐 **Homepage / company:** [100monkeys.app](https://www.100monkeys.app/) — REDΣ Ecosystems (Q-Machine animation engine, N-Hedron FabriQ data model, browser-native OS). Research, solutions, and team live there; start a conversation at [/prism](https://www.100monkeys.app/prism).
+
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org)
 [![Lean 4](https://img.shields.io/badge/Lean_4-4B275F?style=flat&logo=lean&logoColor=white)](https://lean-lang.org)
 [![WASM](https://img.shields.io/badge/WASM-654FF0?style=flat&logo=webassembly&logoColor=white)](https://webassembly.org)
 [![MCP](https://img.shields.io/badge/MCP-000000?style=flat&logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
 [![Tests](https://img.shields.io/badge/tests-passing-2EA44F?style=flat)](#verified-results)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#)
+[![Website](https://img.shields.io/badge/website-100monkeys.app-0A7CFF?style=flat&logo=google-chrome&logoColor=white)](https://www.100monkeys.app/)
 
 ---
 

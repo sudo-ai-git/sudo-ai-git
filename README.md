@@ -46,7 +46,7 @@ the evidence isn't there, and to ship only when it is.
 | Quantum error-mitigation meta-verifier | refuses to return a bare number when unconstrained ZNE is **worse than nothing** (3.0–4.1× error, worse on **80%** of instances) | [mimir](https://github.com/sudo-ai-git/mimir) |
 | Photonic triage engine selftest | **41/41** after fixing a real **12-hour** hang (uncapped O(n²) leave-one-out); capped honest vs leaky LOO measured, not assumed | [photonic-compute](https://github.com/sudo-ai-git/photonic-compute) |
 | Agent-harness delivery gate | **4 negative controls** that must fire — a gate that can't fail isn't a gate | [ple-submission](https://github.com/sudo-ai-git/ple-submission) |
-| Live token-cost proxy | cut **74%** off a real DeepSeek call (live endpoint) | [mcp-token-saver](https://github.com/sudo-ai-git/mcp-token-saver) |
+| Token-cost proxy | measured **74%** off a real DeepSeek call (416/562 tokens, via the `X-Token-Saver-Saved` header) — reproducible via the repo's `show_savings.py`; the Fly demo endpoint was **down** at last check (self-hostable in one line) | [mcp-token-saver](https://github.com/sudo-ai-git/mcp-token-saver) |
 
 Every row above is reproducible from the repo — including the ones that went *negative*.
 
@@ -98,7 +98,7 @@ A family of deterministic, no-LLM-in-the-critical-path tools, all E2E-tested and
 
 | category | repo | what it does |
 |---|---|---|
-| **⚡ flagship** | [`mcp-token-saver`](https://github.com/sudo-ai-git/mcp-token-saver) | request-path token proxy + analyzer — cut **74%** off a live DeepSeek call (live: `mcp-token-saver-proxy.fly.dev`) |
+| **⚡ flagship** | [`mcp-token-saver`](https://github.com/sudo-ai-git/mcp-token-saver) | request-path token proxy + analyzer — measured **74%** off a real DeepSeek call; self-hostable in one line (the Fly demo endpoint was down at last check) |
 | **security** | [`mcp-skill-sec`](https://github.com/sudo-ai-git/mcp-skill-sec) | audit skills/prompts vs 8 malicious-skill supply-chain patterns |
 | **security** | [`mcp-verify-claim`](https://github.com/sudo-ai-git/mcp-verify-claim) | evidence-gated FACT/INFERENCE/SPECULATION reporting |
 | **security** | [`mcp-benchmark-hygiene`](https://github.com/sudo-ai-git/mcp-benchmark-hygiene) | detect pytest config-leakage corrupting agent-eval grading |
@@ -113,7 +113,7 @@ A family of deterministic, no-LLM-in-the-critical-path tools, all E2E-tested and
 
 Multiple are published on the **Official MCP Registry** and PyPI. Licenses vary by repo — MIT/Apache-2.0 for most tools, AGPL-3.0 for the open core (`thawt-api`, `sic-xe-assembler`, `hybrid-agi-vre`), and custom licenses (e.g. Koppa's defensive/non-appropriation terms) for the research frameworks.
 
-**Fresh data product:** [`token-analytics`](https://github.com/sudo-ai-git/token-analytics) — reproducible JSON reports on real agent token cost (our own stack: 962 req/day, 289K tok/req, 99.22% cache-hit, $29/mo reclaimable cache-miss tail).
+**Fresh data product:** [`token-analytics`](https://github.com/sudo-ai-git/token-analytics) — reproducible JSON reports on real agent token cost (reported figures from my own stack — 962 req/day, 289K tok/req, 99.22% cache-hit, ~$29/mo reclaimable cache-miss tail — as recorded in the repo, not re-live-checked).
 
 
 ---
@@ -275,6 +275,41 @@ replay, (P2) **gated self-recompilation** behind a circuit breaker with automati
   (CLOSED/OPEN/HALF_OPEN) and rolls back on regression — the system can change itself only
   behind a verified gate. That's the concrete shape of "agentic but not reckless."
 
+---
+
+## 🕵️ Employer's-eye review — and what I changed because of it
+
+I audited this profile as a skeptical hiring manager would: not "does it sound good" but
+"what would I check, and does it survive the check." Then I fixed what didn't.
+
+**What survived verification (I re-ran it, not just read it):**
+- **redsigma soundness** — ran its false-proof probe suite: **7/7 passed, zero false proofs**,
+  including signed/unsigned wraparound, `old()` aliasing, and impossible-precondition cases.
+  The tri-state verifier really does refuse to report `Proven` when it shouldn't.
+- **gate231 channel math** — recomputed SUM/LINEAR/PRODUCT reachable residues (150/197/99)
+  independently, and ran its suite: **29/29 tests pass**.
+- **hecke-kl** — ran all four checkers: `check_rinvert` reports **50,656 pairs, 0 mismatches**,
+  and the others pass (Bruhat vs subword criterion, inverse, independent KL recursion).
+  The headline number is real.
+
+**What did NOT survive — and I fixed:**
+- **The "live" token proxy was down.** The profile claimed a live endpoint proving 74% savings.
+  It's actually unreachable (connection reset, all paths, v4+v6). Corrected to "measured…
+  reproducible via `show_savings.py`; Fly demo was down at last check."
+- **Reported metrics were presented as live.** The token-analytics figures (962 req/day etc.)
+  are recorded in the repo, not re-measured live. Relabeled as reported.
+
+**The pattern a hiring manager should notice:** the repos with the strongest *verification
+discipline* (redsigma's false-proof probes, gate231's independent re-derivation, hecke-kl's
+four independent checkers) are also the ones whose claims I could confirm by running them.
+The weakest spot was a marketing line ("live endpoint") on a tool whose real strength is
+being self-hostable and reproducible. Fixing the line, not the tool.
+
+**Honest gaps a reviewer should weigh:** most repos are single-author experiments, not
+team-maintained products; several are explicitly Phase 1 / prototypes (`hybrid-quantum-ecdsa`,
+`kyber-keygen-demo`'s scope, `ple-submission` is a harness component); the live demo
+infrastructure is intermittent; and I have not re-run *every* test suite here — the ones I
+claim as "verified by me" are the ones I actually executed.
 
 ---
 

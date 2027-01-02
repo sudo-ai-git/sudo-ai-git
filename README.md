@@ -291,6 +291,18 @@ I audited this profile as a skeptical hiring manager would: not "does it sound g
 - **hecke-kl** — ran all four checkers: `check_rinvert` reports **50,656 pairs, 0 mismatches**,
   and the others pass (Bruhat vs subword criterion, inverse, independent KL recursion).
   The headline number is real.
+- **hybrid-agi-vre** — ran the full suite: **410 passed + 119 subtests**. The one failure is
+  a test that hardcodes `cwd="/home/sudosudo/hybrid-agi"` (a path that doesn't exist off the
+  author's machine) — with that path corrected, it passes. Product code is green; the defect
+  is in the test's hardcoded path.
+- **kyber-keygen-demo** — ran its self-validation harness: **all 13 checks pass** (CBD
+  distributions, spec key sizes 800/1184/1568, determinism, noise present, ring structure).
+- **sic-xe-assembler** — ran its suite: **24 standalone + multifile all pass**. The QEC demo
+  passes too, *once its memory size is corrected* — the demo hardcodes
+  `Simulator(memory_size=0x2000)` (8 KiB) but its sample program writes to 0xf000 (64 KiB),
+  so the stock demo crashes after the correction succeeds. That's a **demo bug (line 38), not
+  a QEC bug**: with `memory_size=0x10000` the full flow passes
+  ("auto-corrected single physical bit error" + "produced correct result (3 = 1+2)").
 
 **What did NOT survive — and I fixed:**
 - **The "live" token proxy was down.** The profile claimed a live endpoint proving 74% savings.
@@ -307,9 +319,17 @@ being self-hostable and reproducible. Fixing the line, not the tool.
 
 **Honest gaps a reviewer should weigh:** most repos are single-author experiments, not
 team-maintained products; several are explicitly Phase 1 / prototypes (`hybrid-quantum-ecdsa`,
-`kyber-keygen-demo`'s scope, `ple-submission` is a harness component); the live demo
-infrastructure is intermittent; and I have not re-run *every* test suite here — the ones I
-claim as "verified by me" are the ones I actually executed.
+`ple-submission` is a harness component); the live demo infrastructure is intermittent. Two
+**real defects surfaced while verifying** and should be fixed upstream:
+1. `sic-xe-assembler/qec_error_demo.py:38` hardcodes an 8 KiB simulator but its sample
+   program needs 64 KiB — the stock demo crashes after the QEC correction succeeds (fix:
+   `memory_size=0x10000`, or size the memory from the program).
+2. `hybrid-agi-vre`'s `test_distributed_swarm.py:264` hardcodes
+   `cwd="/home/sudosudo/hybrid-agi"` — one test fails on any other machine (fix: derive the
+   path from `__file__`).
+I have re-run every suite I claim as "verified by me" (redsigma, gate231, hecke-kl,
+hybrid-agi-vre, kyber, sic-xe) — but not all 50 repos; unrun repos are documented from
+their own content, not re-executed here.
 
 ---
 

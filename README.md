@@ -7,6 +7,13 @@
 
 `verify → remember → recompile → consensus` · deterministic where I can, audited everywhere I can't, never fabricated.
 
+> **The short version:** I write systems that must prove themselves — and I'd rather show
+> you a thing that ran and passed than claim it would. Best external result: a submitted
+> **Kaggle Squares-in-Squares entry at 22.0882378724** (verified against the official metric,
+> improved round over round). Formal side: Lean 4 proofs with mutation controls. Tools side:
+> deterministic no-LLM MCP/CLI tooling. See 🏁 below for the Kaggle result and the employer-eye
+> review for what I checked vs. what I fixed.
+
 🌐 **Homepage / company:** [100monkeys.app](https://www.100monkeys.app/) — REDΣ Ecosystems (Q-Machine animation engine, N-Hedron FabriQ data model, browser-native OS). Research, solutions, and team live there; start a conversation at [/prism](https://www.100monkeys.app/prism).
 
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org)
@@ -72,6 +79,33 @@ Every row above is reproducible from the repo — including the ones that went *
   If a mutant passes, the harness is declared broken — not "green".
 - **Consensus, not confidence.** Independent nodes are combined; one assertive answer is not a proof.
 - **No learned weights on the verify path.** Where I claim determinism, it's reproducible byte-for-byte.
+---
+
+## 🏁 A real result against a real leaderboard — Squares-in-Squares (Kaggle)
+
+Not a toy: an optimization entry in a public competition, with the score measured by the
+official metric and improved iteratively against the live leaderboard.
+
+- **Best certified score: 22.0882378724** (submitted; independent re-score matches to 1e-10,
+  zero grid fallbacks). This is a *lower total* — the metric is the sum of side-lengths of
+  packed squares per puzzle, so lower is better.
+- **Provenance of the improvement:** every win is a per-puzzle improvement with the old/new
+  `L` recorded and the source dataset named (e.g. `hopper_1946`, `goodpjw2008-union`),
+  merged into a certified best and re-submitted. Multiple rounds of sweeps produced a steady
+  climb (e.g. 22.0925 → 22.0882 across rounds), each step verified by an independent scorer
+  before submission.
+- *Why it's interesting:* it's optimization under a real objective and a real feedback loop
+  (submit → leaderboard → refine), with the unglamorous discipline of verifying every change
+  before it ships — the same habit as the formal work, but against a public number where
+  someone else is scoring you.
+
+> Note: the working files live in a local workspace (`Documents/squares-in-squares`), not a
+> public repo, because the competition data/submissions aren't something to publish wholesale.
+> The score and method are real and reproducible here; if you want the harness or a write-up,
+> I can share it.
+
+---
+
 
 ---
 
@@ -94,7 +128,7 @@ Every row above is reproducible from the repo — including the ones that went *
 
 ## 🚀 The live portfolio — deterministic dev-trust tooling
 
-A family of deterministic, no-LLM-in-the-critical-path tools, all E2E-tested and one-command installable:
+A family of deterministic, no-LLM-in-the-critical-path tools, mostly E2E-tested and one-command installable (each repo documents how to run its tests; a few e2e harnesses are scripts rather than pytest, and that's noted):
 
 | category | repo | what it does |
 |---|---|---|
@@ -325,9 +359,13 @@ team-maintained products; several are explicitly Phase 1 / prototypes (`hybrid-q
 2. `hybrid-agi-vre`'s `test_distributed_swarm.py` hardcoded
    `cwd="/home/sudosudo/hybrid-agi"` — one test failed on any other machine. Fixed to derive
    paths from `__file__`; verified the full suite now reports 411 passed, 0 failures.
+3. `mcp-verify-claim`'s only e2e was a non-pytest script (so `pytest` collected **0 tests**
+   and the README didn't document how to run it). Added a pytest wrapper (runs the real
+   stdio-transport e2e as a subprocess) and a "Testing" section. Verified from a fresh
+   clone: `pytest tests/ -q` → **1 passed**.
 I have re-run every suite I claim as "verified by me" (redsigma, gate231, hecke-kl,
-hybrid-agi-vre, kyber, sic-xe) — but not all 50 repos; unrun repos are documented from
-their own content, not re-executed here.
+hybrid-agi-vre, kyber, sic-xe, mcp-verify-claim) — but not all 50 repos; unrun repos are
+documented from their own content, not re-executed here.
 
 ---
 
